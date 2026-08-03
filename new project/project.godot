@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 GameData="*res://scripts/autoload/game_data.gd"
+TileGenerator="*res://scripts/generate_tiles.gd"
+VisualImprover="*res://scripts/improve_visuals.gd"
 
 [display]
 
