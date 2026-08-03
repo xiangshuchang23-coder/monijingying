@@ -95,8 +95,11 @@ func _interact_with_building():
 				print("商店系统未就绪")
 		"农场":
 			var scene_transition = get_node_or_null("/root/Main/SceneTransition")
-			if scene_transition:
+			if scene_transition and scene_transition.has_method("change_scene"):
 				scene_transition.change_scene("farm")
+			else:
+				# 直接切换到农场场景
+				get_tree().change_scene_to_file("res://scenes/farm.tscn")
 		_:
 			pass
 	emit_signal("interacted_with_building", nearby_building)

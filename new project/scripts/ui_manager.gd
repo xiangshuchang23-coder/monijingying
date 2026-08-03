@@ -45,15 +45,16 @@ func _init_systems():
 	dialogue_system = get_node_or_null("/root/Main/DialogueSystem")
 	shop_system = get_node_or_null("/root/Main/ShopSystem")
 
-	if dialogue_system:
+	if dialogue_system and dialogue_system.has_signal("dialogue_started"):
 		dialogue_system.connect("dialogue_started", _on_dialogue_started)
 		dialogue_system.connect("dialogue_line", _on_dialogue_line)
 		dialogue_system.connect("dialogue_ended", _on_dialogue_ended)
 
-	if shop_system:
+	if shop_system and shop_system.has_signal("shop_opened"):
 		shop_system.connect("shop_opened", _on_shop_opened)
 		shop_system.connect("shop_closed", _on_shop_closed)
-		shop_system.connect("purchase_success", _on_purchase_success)
+		if shop_system.has_signal("purchase_success"):
+			shop_system.connect("purchase_success", _on_purchase_success)
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
