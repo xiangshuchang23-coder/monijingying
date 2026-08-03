@@ -89,8 +89,10 @@ func _interact_with_building():
 	match nearby_building:
 		"商店":
 			var shop_system = get_node_or_null("/root/Main/ShopSystem")
-			if shop_system:
+			if shop_system and shop_system.has_method("open_shop"):
 				shop_system.open_shop()
+			else:
+				print("商店系统未就绪")
 		"农场":
 			var scene_transition = get_node_or_null("/root/Main/SceneTransition")
 			if scene_transition:
