@@ -18,42 +18,179 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.2, 0.6, 0.3, 1)
+color = Color(0.15, 0.35, 0.15, 1)
+
+[node name="BackgroundGrass1" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.45, 0.2, 0.5)
+
+[node name="BackgroundGrass2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.1
+anchor_top = 0.2
+anchor_right = 0.9
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25, 0.5, 0.25, 0.3)
+
+[node name="TitlePanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.15
+anchor_right = 0.5
+anchor_bottom = 0.15
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="TitlePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "像素农场物语"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitlePanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Pixel Farm Story"
+horizontal_alignment = 1
 
 [node name="VBox" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.55
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -150.0
-offset_right = 150.0
-offset_bottom = 150.0
+anchor_bottom = 0.55
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Title" type="Label" parent="VBox"]
-layout_mode = 2
-text = "像素农场物语"
-horizontal_alignment = 1
+theme_override_constants/separation = 15
 
 [node name="NewGameButton" type="Button" parent="VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(240, 45)
 text = "新游戏"
 
 [node name="LoadGameButton" type="Button" parent="VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(240, 45)
 text = "继续游戏"
 
 [node name="SettingsButton" type="Button" parent="VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(240, 45)
 text = "设置"
 
 [node name="QuitButton" type="Button" parent="VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(240, 45)
 text = "退出"
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.6 - Godot 4.7"
+horizontal_alignment = 2
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="Tree1" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 150.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree2" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 1870.0
+offset_top = 100.0
+offset_right = 1920.0
+offset_bottom = 150.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree3" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 930.0
+offset_right = 100.0
+offset_bottom = 980.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree4" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 1870.0
+offset_top = 930.0
+offset_right = 1920.0
+offset_bottom = 980.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Flower1" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 800.0
+offset_right = 215.0
+offset_bottom = 815.0
+color = Color(0.9, 0.2, 0.3, 1)
+
+[node name="Flower2" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 1700.0
+offset_top = 800.0
+offset_right = 1715.0
+offset_bottom = 815.0
+color = Color(0.9, 0.8, 0.2, 1)
+
+[node name="Flower3" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 215.0
+offset_bottom = 215.0
+color = Color(0.8, 0.4, 0.8, 1)
+
+[node name="Flower4" type="ColorRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 1700.0
+offset_top = 200.0
+offset_right = 1715.0
+offset_bottom = 215.0
+color = Color(0.2, 0.8, 0.9, 1)
 
 [connection signal="pressed" from="VBox/NewGameButton" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="VBox/LoadGameButton" to="." method="_on_load_game_pressed"]
