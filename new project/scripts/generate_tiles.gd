@@ -6,8 +6,15 @@ const TILE_SIZE = 16
 const OUTPUT_DIR = "res://assets/tilesets/"
 
 func _ready():
+	# 检查是否已生成（避免重复生成）
+	if FileAccess.file_exists(OUTPUT_DIR + "grass.png"):
+		print("瓦片已存在，跳过生成")
+		return
+
 	# 确保输出目录存在
-	DirAccess.make_dir_recursive_absolute(OUTPUT_DIR)
+	var dir = DirAccess.open("res://")
+	if dir:
+		dir.make_dir_recursive("assets/tilesets")
 
 	# 生成所有瓦片
 	generate_all_tiles()

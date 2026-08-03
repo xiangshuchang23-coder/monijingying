@@ -1,3 +1,4 @@
+class_name TilesetGenerator
 extends Node
 
 # 瓦片集生成器 - 创建像素风格的瓦片纹理
