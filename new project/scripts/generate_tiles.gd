@@ -6,6 +6,9 @@ const TILE_SIZE = 16
 const OUTPUT_DIR = "res://assets/tilesets/"
 
 func _ready():
+	# 延迟执行，确保场景加载完成
+	await get_tree().process_frame
+
 	# 检查是否已生成（避免重复生成）
 	if FileAccess.file_exists(OUTPUT_DIR + "grass.png"):
 		print("瓦片已存在，跳过生成")

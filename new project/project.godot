@@ -19,6 +19,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 GameData="*res://scripts/autoload/game_data.gd"
 TileGenerator="*res://scripts/generate_tiles.gd"
 VisualImprover="*res://scripts/improve_visuals.gd"
+NPCSpriteSetup="*res://scripts/npc_sprite_setup.gd"
+PlayerSpriteSetup="*res://scripts/player_sprite_setup.gd"
 
 [display]
 
