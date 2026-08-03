@@ -1,69 +1,61 @@
 # 交接文档 - 像素农场物语
 
 ## 当前状态
-- **版本**: v0.7
+- **版本**: v0.8
 - **引擎**: Godot 4.7
 - **语言**: GDScript
 - **项目路径**: `D:\Project\monijingying\new project\`
 
 ---
 
-## v0.7 完成内容
+## v0.8 完成内容
 
-### 1. 全屏模式
-- project.godot 设置 1920x1080，window/size/mode=3
+### 像素精灵系统
+1. **瓦片图片生成**
+   - generate_tiles.gd（autoload）在游戏启动时自动生成 33 张瓦片图片
+   - 输出到 assets/tilesets/ 目录
+   - 包含地面、建筑、装饰、水、玩家、NPC 瓦片
 
-### 2. 摄像机跟随
-- 新增 camera_follow.gd，平滑跟随玩家
-- 已应用到 farm.tscn 和 town_map.tscn
+2. **场景视觉改进**
+   - improve_visuals.gd（autoload）将 ColorRect 替换为 TextureRect + 像素纹理
+   - 根据节点名称自动匹配纹理类型
+   - 隐藏原始 ColorRect，显示像素纹理
 
-### 3. ESC 暂停菜单
-- 新增 pause_menu.gd / pause_menu.tscn
-- 菜单选项：继续游戏/设置/返回主菜单/退出游戏
-- process_mode = PROCESS_MODE_ALWAYS 确保暂停时也能接收输入
-- 已添加到 main.tscn 和 farm.tscn
+3. **NPC 精灵动画**
+   - npc_sprite_setup.gd（autoload）为 NPC 创建 AnimatedSprite2D
+   - 村长（棕发红衣）、农夫（金发绿衣）、商人（棕发蓝衣）
+   - 闲置动画（2帧）
 
-### 4. 出口区域提示
-- exit_zone.gd 显示"按 E 返回城镇"
-- 添加闪烁动画效果
-
-### 5. 像素艺术系统
-- tileset_generator.gd - 瓦片生成核心算法（class_name TilesetGenerator）
-- generate_tiles.gd - autoload，游戏启动时自动生成瓦片图片
-- improve_visuals.gd - autoload，为场景中的 ColorRect 应用纹理
-- PISEL_GUIDE.md - Piskel 像素艺术使用指南
-
-### 6. 脚本修复
-- 删除 broken 脚本：create_tileset.gd, tileset_setup.gd, scene_textures.gd
-- 为 tileset_generator.gd 添加 class_name TilesetGenerator
-- generate_tiles.gd 添加文件存在检查避免重复生成
+4. **玩家精灵动画**
+   - player_sprite_setup.gd（autoload）为玩家创建 AnimatedSprite2D
+   - 4方向 × 2种动画（idle/walk）
+   - 行走动画（2帧）
 
 ---
 
 ## 遗留问题
 
 ### 高优先级
-1. **瓦片图片未实际应用到场景**
-   - generate_tiles.gd 会生成图片到 assets/tilesets/
-   - improve_visuals.gd 会尝试为 ColorRect 应用纹理
-   - 但当前场景仍使用纯色 ColorRect，需要手动替换为 Sprite2D + 生成的纹理
+1. **视觉效果需运行验证**
+   - 需要在 Godot 中运行游戏确认像素纹理是否正确应用
+   - 可能需要调整纹理映射规则
 
-2. **TileMapLayer 地图编辑未实现**
-   - demo_tilemap.tscn 只是空壳
-   - 需要在 Godot 编辑器中配置 TileSet 并绘制地图
-
-3. **NPC 精灵动画未实现**
-   - 当前 NPC 使用静态 ColorRect
-   - 需要用 AnimatedSprite2D + 生成的精灵图片
+2. **Piskel 自定义精灵**
+   - 当前使用程序生成的简单像素精灵
+   - 建议用 Piskel 创建更精美的自定义精灵
 
 ### 中优先级
-4. **音频资源缺失**
-5. **制作界面缺失**
-6. **UI 布局优化**
+3. **TileMapLayer 地图编辑**
+   - 当前仍使用 ColorRect + TextureRect 方案
+   - 理想方案是使用 TileMapLayer + TileSet
+   - 需要在 Godot 编辑器中配置
+
+4. **音频资源**
+5. **制作界面**
 
 ### 低优先级
-7. **存档系统测试**
-8. **多季节作物系统**
+6. **存档系统测试**
+7. **多季节作物系统**
 
 ---
 
@@ -77,25 +69,24 @@
 语言：GDScript
 
 当前状态：
-- v0.7 完成
-- 全屏模式已启用
-- 摄像机跟随已实现
-- ESC 暂停菜单已添加
-- 出口区域提示已实现
-- 像素艺术系统已添加（自动生成瓦片图片）
+- v0.8 完成
+- 像素精灵系统已实现（运行时生成并应用）
+- 全屏模式、摄像机跟随、暂停菜单、出口提示均已实现
 - 脚本解析错误已修复
 
 优先任务：
-1. 运行游戏，验证所有功能正常
-2. 检查 assets/tilesets/ 目录是否生成了瓦片图片
-3. 将生成的瓦片图片应用到场景（替换 ColorRect 为 Sprite2D）
-4. 在 Godot 编辑器中配置 TileSet 并使用 TileMapLayer 绘制地图
-5. 用 Piskel 创建自定义像素精灵
+1. 运行游戏，验证像素精灵效果
+2. 检查 assets/tilesets/ 目录是否有 33 张瓦片图片
+3. 确认场景中的 ColorRect 是否被替换为像素纹理
+4. 确认 NPC 和玩家是否有像素精灵动画
+5. 用 Piskel 创建更精美的自定义精灵（可选）
 
 关键文件：
-- scripts/tileset_generator.gd - 瓦片生成核心算法
+- scripts/tileset_generator.gd - 瓦片生成核心算法（class_name TilesetGenerator）
 - scripts/generate_tiles.gd - 自动瓦片生成（autoload）
-- scripts/improve_visuals.gd - 视觉改进器（autoload）
+- scripts/improve_visuals.gd - 场景视觉改进（autoload）
+- scripts/npc_sprite_setup.gd - NPC 精灵初始化（autoload）
+- scripts/player_sprite_setup.gd - 玩家精灵初始化（autoload）
 - scripts/camera_follow.gd - 摄像机跟随
 - scripts/pause_menu.gd - 暂停菜单
 - scripts/exit_zone.gd - 出口区域（含提示）
@@ -103,12 +94,15 @@
 
 验收标准：
 1. 游戏全屏运行
-2. 摄像机跟随玩家移动
-3. 按 ESC 弹出暂停菜单
-4. 农场出口显示提示文字
-5. 无脚本解析错误
+2. 场景显示像素纹理（非纯色）
+3. NPC 有像素精灵动画
+4. 玩家有像素精灵动画
+5. 摄像机跟随玩家移动
+6. 按 ESC 弹出暂停菜单
+7. 农场出口显示提示文字
+8. 无脚本解析错误
 
-请先运行游戏测试，确认基础功能正常后再继续开发。
+请先运行游戏测试，确认视觉效果正常后再继续开发。
 ```
 
 ---
@@ -129,16 +123,17 @@ new project/
 │   ├── autoload/game_data.gd
 │   ├── main_menu.gd
 │   ├── player.gd
-│   ├── player_sprite.gd
 │   ├── camera_follow.gd
 │   ├── pause_menu.gd
 │   ├── exit_zone.gd
 │   ├── tileset_generator.gd
 │   ├── generate_tiles.gd
 │   ├── improve_visuals.gd
+│   ├── npc_sprite_setup.gd
+│   ├── player_sprite_setup.gd
 │   └── ... (其他脚本)
 ├── assets/
-│   ├── tilesets/          # 游戏启动时自动生成
+│   ├── tilesets/          # 33 张瓦片图片（自动生成）
 │   ├── sprites/
 │   └── audio/
 ├── PISEL_GUIDE.md

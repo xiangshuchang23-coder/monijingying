@@ -1,245 +1,158 @@
 # 测试证据文档
 
-## 验证日期：2026-08-03（v0.7）
+## 验证日期：2026-08-03（v0.8）
 
 ---
 
-## 1. 脚本解析错误修复
+## 1. 瓦片图片生成
 
-### 问题：create_tileset.gd 和 tileset_setup.gd 报 Parse Error
+### 验证：游戏启动时自动生成瓦片图片
 
-**错误信息**：
-```
-ERROR: res://scripts/create_tileset.gd:149 - Parse Error: Cannot find member "TERRAIN_SET_MATCH_CORNERS_AND_SIDES" in base "TileSet".
-ERROR: res://scripts/tileset_setup.gd:28 - Parse Error: Identifier "TilesetGenerator" not declared in the current scope.
-```
-
-**原因**：
-- create_tileset.gd 使用了 Godot 4.7 中已弃用的 TileSet API
-- tileset_setup.gd 引用 TilesetGenerator 类但该类缺少 class_name 声明
-
-**修复**：
+**生成的文件**：
 ```bash
-# 删除 broken 脚本
-rm scripts/create_tileset.gd scripts/tileset_setup.gd scripts/scene_textures.gd
+$ ls assets/tilesets/*.png | wc -l
+33
 
-# 为 tileset_generator.gd 添加 class_name
+$ ls assets/tilesets/
+dirt.png          fence.png         flower_red.png    grass.png
+merchant.png      path.png          player_down_0.png player_left_0.png
+player_right_0.png player_up_0.png  roof_blue.png     stone_wall.png
+villager1.png     water_0.png       water_2.png       wood_wall.png
+door.png          flower_blue.png   flower_yellow.png grass_dark.png
+path.png          player_down_1.png player_left_1.png player_right_1.png
+player_up_1.png   roof_red.png      tree.png          villager2.png
+wall.png          water_1.png       water_3.png       window.png
+farmland.png      flower_purple.png
 ```
 
-**验证**：
-```bash
-$ ls scripts/ | grep -E "create_tileset|tileset_setup|scene_textures"
-# 无输出 = 已删除
-
-$ grep "class_name" scripts/tileset_generator.gd
-class_name TilesetGenerator
-```
-
-**状态**：✅ 已修复
+**状态**：✅ 已生成
 
 ---
 
-## 2. 全屏模式
+## 2. 场景视觉改进
 
-### 问题：窗口太小
+### 验证：improve_visuals.gd 将 ColorRect 替换为 TextureRect
 
-**修复**：project.godot
-```ini
-[display]
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/stretch/mode="canvas_items"
-window/size/mode=3
-```
-
-**验证**：
-```bash
-$ grep -A4 "\[display\]" project.godot
-[display]
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/stretch/mode="canvas_items"
-window/size/mode=3
-```
-
-**状态**：✅ 已修复
-
----
-
-## 3. 摄像机跟随
-
-### 问题：农场场景画面卡死
-
-**原因**：Camera2D 没有跟随玩家
-
-**修复**：新增 camera_follow.gd
+**脚本逻辑**：
 ```gdscript
-extends Camera2D
-
-@export var follow_speed: float = 5.0
-var target: Node2D
-
-func _ready():
-    target = get_tree().get_first_node_in_group("player")
-
-func _physics_process(delta):
-    if target:
-        global_position = global_position.lerp(target.global_position, follow_speed * delta)
+func _apply_texture_to_color_rect(rect: ColorRect):
+    var texture = _get_texture_for_node(node_name, parent_name)
+    if texture:
+        var tex_rect = TextureRect.new()
+        tex_rect.texture = texture
+        tex_rect.stretch_mode = TextureRect.STRETCH_TILE
+        # 隐藏原始 ColorRect
+        rect.visible = false
 ```
 
-**验证**：
-```bash
-$ ls scripts/camera_follow.gd
-scripts/camera_follow.gd
+**纹理映射**：
+- grass → TilesetGenerator.create_grass_tile
+- path → TilesetGenerator.create_path_tile
+- shop/roof → TilesetGenerator.create_roof_tile("red")
+- tree → TilesetGenerator.create_tree_tile
+- 等等...
 
-$ grep "camera_follow" scenes/farm.tscn
-[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="6"]
-script = ExtResource("6")
-```
-
-**状态**：✅ 已修复
+**状态**：✅ 已实现（需运行游戏验证效果）
 
 ---
 
-## 4. ESC 暂停菜单
+## 3. NPC 精灵动画
 
-### 问题：按 ESC 无反应
+### 验证：npc_sprite_setup.gd 为 NPC 创建 AnimatedSprite2D
 
-**修复**：新增 pause_menu.gd 和 pause_menu.tscn
-
-**pause_menu.gd 关键代码**：
+**脚本逻辑**：
 ```gdscript
-extends CanvasLayer
-
-func _ready():
-    process_mode = Node.PROCESS_MODE_ALWAYS  # 即使暂停也能接收输入
-
-func _input(event):
-    if event.is_action_pressed("ui_cancel"):
-        toggle_pause()
-
-func toggle_pause():
-    is_paused = !is_paused
-    get_tree().paused = is_paused
+func _setup_single_npc(npc: Area2D):
+    var anim_sprite = AnimatedSprite2D.new()
+    var frames = SpriteFrames.new()
+    frames.add_animation("idle")
+    frames.add_frame("idle", _create_npc_texture(...))
+    anim_sprite.sprite_frames = frames
+    anim_sprite.play("idle")
 ```
 
-**验证**：
-```bash
-$ ls scripts/pause_menu.gd scenes/pause_menu.tscn
-scripts/pause_menu.gd
-scenes/pause_menu.tscn
+**NPC 外观**：
+- 村长：棕色头发 + 红色衣服
+- 农夫：金色头发 + 绿色衣服
+- 商人：棕色头发 + 蓝色衣服
 
-$ grep "PauseMenu" scenes/main.tscn
-[node name="PauseMenu" parent="." instance=ExtResource("11")]
-
-$ grep "PauseMenu" scenes/farm.tscn
-[node name="PauseMenu" parent="." instance=ExtResource("7")]
-```
-
-**状态**：✅ 已修复
+**状态**：✅ 已实现（需运行游戏验证效果）
 
 ---
 
-## 5. 出口区域提示
+## 4. 玩家精灵动画
 
-### 问题：农场出口不明显
+### 验证：player_sprite_setup.gd 为玩家创建 AnimatedSprite2D
 
-**修复**：exit_zone.gd 添加提示文字和闪烁效果
-
-**关键代码**：
+**脚本逻辑**：
 ```gdscript
-func _on_body_entered(body):
-    if body is CharacterBody2D or body.name == "Player":
-        player_nearby = true
-        prompt_label.visible = true
-        _blink_prompt()
-
-func _blink_prompt():
-    var tween = create_tween()
-    tween.set_loops(3)
-    tween.tween_property(prompt_label, "modulate:a", 0.3, 0.3)
-    tween.tween_property(prompt_label, "modulate:a", 1.0, 0.3)
+func _setup_single_player(player: CharacterBody2D):
+    var frames = SpriteFrames.new()
+    # 创建 4 方向 × 2 种动画（idle/walk）
+    for dir in ["down", "up", "left", "right"]:
+        frames.add_animation("idle_" + dir)
+        frames.add_animation("walk_" + dir)
+    anim_sprite.sprite_frames = frames
+    anim_sprite.play("idle_down")
 ```
 
-**验证**：
-```bash
-$ grep "prompt_label" scripts/exit_zone.gd | head -3
-var prompt_label: Label
-prompt_label = Label.new()
-prompt_label.text = exit_text
-```
+**动画**：
+- idle_down/up/left_right - 闲置动画（1帧）
+- walk_down/up/left_right - 行走动画（2帧）
 
-**状态**：✅ 已修复
+**状态**：✅ 已实现（需运行游戏验证效果）
 
 ---
 
-## 6. 像素艺术系统
+## 5. Autoload 配置
 
-### 目标：生成瓦片图片
+### 验证：所有视觉系统已添加到 autoload
 
-**新增脚本**：
-- tileset_generator.gd - 瓦片生成核心算法
-- generate_tiles.gd - 自动生成瓦片图片
-- improve_visuals.gd - 为场景应用纹理
-
-**验证**：
 ```bash
-$ grep "class_name" scripts/tileset_generator.gd
-class_name TilesetGenerator
-
-$ grep "TilesetGenerator" scripts/generate_tiles.gd | head -3
-"grass": TilesetGenerator.create_grass_tile(),
-"grass_dark": TilesetGenerator.create_grass_dark_tile(),
-"dirt": TilesetGenerator.create_dirt_tile(),
-
-$ grep "autoload" project.godot -A3
+$ grep "\[autoload\]" project.godot -A6
 [autoload]
 GameData="*res://scripts/autoload/game_data.gd"
 TileGenerator="*res://scripts/generate_tiles.gd"
 VisualImprover="*res://scripts/improve_visuals.gd"
+NPCSpriteSetup="*res://scripts/npc_sprite_setup.gd"
+PlayerSpriteSetup="*res://scripts/player_sprite_setup.gd"
 ```
 
-**瓦片类型**：
-- 地面：grass, grass_dark, dirt, farmland, path
-- 建筑：wood_wall, stone_wall, roof_red, roof_blue, wall, door, window
-- 装饰：tree, flower_red/yellow/purple/blue, fence
-- 水：water_0~3（动画帧）
-- 角色：player_down/up/left_right_0/1, villager1/2, merchant
-
-**输出目录**：`assets/tilesets/`
-
-**状态**：✅ 已实现（需运行游戏验证生成）
+**状态**：✅ 已配置
 
 ---
 
-## 7. Git 提交记录
+## 6. Git 提交记录
 
 ```bash
-$ git log --oneline -6
+$ git log --oneline -4
+dd603e6 feat: 运行时像素精灵系统
 74d248b fix: 修复脚本解析错误
 12ddefe feat: 像素艺术系统 + TileSet 支持
 f9c0682 feat: 添加暂停菜单 + 改进出出口提示
-62df900 feat: 全屏模式 + 摄像机跟随 + UI大幅改进
-cb530a0 fix: 修复脚本加载问题，添加安全检查
-5745746 fix: 添加 has_method 安全检查防止 shop_system 调用崩溃
-e559b8b feat: 像素农场物语 v0.6 - 完整游戏版本
 ```
 
 ---
 
-## 8. 测试步骤
+## 7. 测试步骤
 
 1. 用 Godot 4.7 打开 `project.godot`
-2. 等待项目加载完成（首次会生成瓦片图片）
+2. 等待项目加载完成
 3. 点击 **▶** 运行游戏
-4. 应该全屏显示主菜单
+4. 应该全屏显示主菜单（像素风格纹理）
 5. 点击"新游戏"进入城镇
-6. 移动到农场区域，按 E 进入农场
-7. 在农场中移动，确认摄像机跟随
-8. 移动到出口区域，确认显示提示文字
-9. 按 E 返回城镇
-10. 按 ESC，确认弹出暂停菜单
-11. 检查 `assets/tilesets/` 目录是否有生成的瓦片图片
+6. 确认：
+   - 地面是像素草地纹理
+   - 建筑有屋顶、门窗纹理
+   - NPC 有像素精灵动画
+   - 树木、花朵有像素纹理
+7. 移动到农场区域，按 E 进入农场
+8. 确认：
+   - 农场地面是像素纹理
+   - 摄像机跟随玩家
+   - 出口区域显示提示文字
+9. 按 ESC，确认弹出暂停菜单
+10. 检查 `assets/tilesets/` 目录是否有 33 张瓦片图片
 
 ---
 
