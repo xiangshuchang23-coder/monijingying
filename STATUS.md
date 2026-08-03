@@ -1,26 +1,48 @@
 # 项目状态文档
 
-## 当前版本：v0.6 修复完成
+## 当前版本：v0.7
+
+---
+
+## 已完成 (v0.7)
+
+### 全屏与摄像机
+- [x] **全屏模式** - project.godot 设置 1920x1080，window/size/mode=3
+- [x] **摄像机跟随** - 新增 camera_follow.gd，平滑跟随玩家
+
+### 暂停菜单
+- [x] **ESC 暂停菜单** - 新增 pause_menu.gd / pause_menu.tscn
+- [x] **菜单选项** - 继续游戏/设置/返回主菜单/退出游戏
+- [x] **添加到场景** - main.tscn 和 farm.tscn 均包含暂停菜单
+
+### 出口提示
+- [x] **出口区域提示** - exit_zone.gd 显示"按 E 返回城镇"
+- [x] **闪烁效果** - 提示文字有闪烁动画
+
+### 像素艺术系统
+- [x] **瓦片生成器** - tileset_generator.gd（class_name TilesetGenerator）
+- [x] **自动瓦片生成** - generate_tiles.gd（autoload）
+- [x] **视觉改进器** - improve_visuals.gd（autoload）
+- [x] **Piskel 指南** - PISEL_GUIDE.md
+
+### 脚本修复
+- [x] **删除 broken 脚本** - create_tileset.gd, tileset_setup.gd, scene_textures.gd
+- [x] **添加 class_name** - tileset_generator.gd 声明为 TilesetGenerator
+- [x] **避免重复生成** - generate_tiles.gd 检查文件是否存在
 
 ---
 
 ## 已完成 (v0.6)
 
-### 关键修复
-- [x] **修复 farm.tscn Player 脚本** - Player 节点改用 player.gd（原错误使用 farm_plot.gd）
-- [x] **修复 farm.tscn AnimatedSprite2D** - 添加 player_sprite.gd 脚本
-- [x] **修复 exit_zone.gd** - 支持直接场景切换（当 SceneTransition 不存在时）
-- [x] **添加 Player 到 player 组** - town_map.tscn 和 farm.tscn 中的 Player 节点均已添加
+### 农场场景修复
+- [x] **farm.tscn Player 脚本** - 改用 player.gd
+- [x] **exit_zone.gd 场景切换** - 支持直接切换
+- [x] **Player 组** - 添加到 "player" 组
 
----
-
-## 已完成 (v0.5)
-
-### 关键修复
-- [x] **修复主菜单脚本未附加** - main_menu.tscn 添加 `script = ExtResource("1")`
-- [x] **删除商店.svg** - 移除 UID 警告来源
-- [x] **重写 town_map.tscn** - 建筑改用 ColorRect，不再依赖 SVG
-- [x] **清理 .godot 缓存** - 删除旧的导入缓存
+### UI 改进
+- [x] **农场场景** - 添加栅栏、谷仓、水井、树木、花朵
+- [x] **城镇地图** - 建筑添加屋顶、门窗、NPC 添加头部
+- [x] **主菜单** - 标题面板、副标题、装饰元素
 
 ---
 
@@ -28,11 +50,11 @@
 
 | 问题 | 原因 | 解决方案 | 状态 |
 |------|------|----------|------|
-| 点击"新游戏"无反应 | main_menu.tscn 脚本未附加 | 添加 script = ExtResource("1") | ✅ 已解决 |
-| 商店.svg UID 警告 | UID 无效 | 删除 SVG，改用 ColorRect | ✅ 已解决 |
-| 窗口太小 | 800x600 分辨率 | 改为 1280x720 | ✅ 已解决 |
-| 农场 Player 使用错误脚本 | farm_plot.gd 误用于 Player | 改用 player.gd | ✅ 已解决 |
-| 农场无法返回城镇 | exit_zone 依赖不存在的 SceneTransition | 添加直接场景切换逻辑 | ✅ 已解决 |
+| 农场卡死 | Camera2D 不跟随玩家 | 添加 camera_follow.gd | ✅ 已解决 |
+| ESC 无菜单 | 无暂停菜单系统 | 新增 pause_menu | ✅ 已解决 |
+| 出口不明显 | 无交互提示 | exit_zone 显示提示文字 | ✅ 已解决 |
+| 脚本解析错误 | 使用已弃用 API | 删除 broken 脚本 | ✅ 已解决 |
+| TilesetGenerator 未定义 | 缺少 class_name | 添加 class_name 声明 | ✅ 已解决 |
 
 ---
 
@@ -40,18 +62,21 @@
 
 ### scenes/
 ```
-main_menu.tscn      # 主菜单（已修复脚本附加）
-main.tscn           # 主场景
-town_map.tscn       # 城镇地图（已重写，移除SVG依赖）
-farm.tscn           # 农场场景（已修复 Player 脚本）
+main_menu.tscn      # 主菜单
+main.tscn           # 主场景（含暂停菜单）
+town_map.tscn       # 城镇地图
+farm.tscn           # 农场场景（含暂停菜单）
 ui.tscn             # UI界面
+pause_menu.tscn     # 暂停菜单
+demo_tilemap.tscn   # 瓦片地图演示
 ```
 
 ### scripts/
 ```
 autoload/game_data.gd
-main_menu.gd        # 主菜单脚本
-player.gd           # 玩家控制脚本
+main_menu.gd
+player.gd
+player_sprite.gd
 game_manager.gd
 dialogue_system.gd
 shop_system.gd
@@ -61,11 +86,22 @@ audio_manager.gd
 ui_manager.gd
 npc.gd
 farm_plot.gd
-player_sprite.gd    # 玩家精灵（占位符）
 scene_transition.gd
-exit_zone.gd        # 出口区域（已修复场景切换）
+exit_zone.gd
 save_system.gd
 interaction_zone.gd
+camera_follow.gd        # 新增：摄像机跟随
+pause_menu.gd           # 新增：暂停菜单
+tileset_generator.gd    # 新增：瓦片生成器
+generate_tiles.gd       # 新增：自动瓦片生成
+improve_visuals.gd      # 新增：视觉改进器
+```
+
+### assets/
+```
+tilesets/               # 瓦片图片（游戏启动时自动生成）
+sprites/
+audio/
 ```
 
 ---
@@ -73,16 +109,16 @@ interaction_zone.gd
 ## 待完成
 
 ### 高优先级
-- [ ] 运行游戏，验证所有修复是否生效
-- [ ] 添加玩家像素精灵图（替换占位符）
+- [ ] 运行游戏验证所有功能
+- [ ] 用 Piskel 创建自定义像素精灵
 
 ### 中优先级
-- [ ] 添加 NPC 精灵
-- [ ] 添加音频资源
+- [ ] 添加 TileMapLayer 地图编辑
+- [ ] 添加 NPC 精灵动画
 
 ### 低优先级
-- [ ] 创建制作界面
-- [ ] UI 布局优化
+- [ ] 音频资源
+- [ ] 制作界面
 
 ---
 

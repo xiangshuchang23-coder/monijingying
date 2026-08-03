@@ -1,80 +1,69 @@
 # 交接文档 - 像素农场物语
 
 ## 当前状态
-- **版本**: v0.6 修复完成
+- **版本**: v0.7
 - **引擎**: Godot 4.7
 - **语言**: GDScript
 - **项目路径**: `D:\Project\monijingying\new project\`
 
 ---
 
-## v0.6 修复内容
+## v0.7 完成内容
 
-### 核心问题
-**农场 Player 脚本错误 + 无法返回城镇**
+### 1. 全屏模式
+- project.godot 设置 1920x1080，window/size/mode=3
 
-### 修复内容
-1. **farm.tscn Player 脚本修复**
-   - Player 节点改用 player.gd（原错误使用 farm_plot.gd）
-   - AnimatedSprite2D 添加 player_sprite.gd 脚本
+### 2. 摄像机跟随
+- 新增 camera_follow.gd，平滑跟随玩家
+- 已应用到 farm.tscn 和 town_map.tscn
 
-2. **exit_zone.gd 场景切换修复**
-   - 添加直接场景切换逻辑（当 SceneTransition 不存在时）
-   - 保存玩家位置到 GameData
+### 3. ESC 暂停菜单
+- 新增 pause_menu.gd / pause_menu.tscn
+- 菜单选项：继续游戏/设置/返回主菜单/退出游戏
+- process_mode = PROCESS_MODE_ALWAYS 确保暂停时也能接收输入
+- 已添加到 main.tscn 和 farm.tscn
 
-3. **Player 节点组修复**
-   - town_map.tscn 和 farm.tscn 中的 Player 节点添加到 "player" 组
-   - 修复 exit_zone 无法检测玩家的问题
+### 4. 出口区域提示
+- exit_zone.gd 显示"按 E 返回城镇"
+- 添加闪烁动画效果
 
----
+### 5. 像素艺术系统
+- tileset_generator.gd - 瓦片生成核心算法（class_name TilesetGenerator）
+- generate_tiles.gd - autoload，游戏启动时自动生成瓦片图片
+- improve_visuals.gd - autoload，为场景中的 ColorRect 应用纹理
+- PISEL_GUIDE.md - Piskel 像素艺术使用指南
 
-## v0.5 修复内容
-
-### 核心问题
-**主菜单"新游戏"按钮点击无反应**
-
-### 根本原因
-`main_menu.tscn` 中脚本未附加到节点：
-```
-# 修复前
-[node name="MainMenu" type="Control"]
-
-# 修复后
-[node name="MainMenu" type="Control"]
-script = ExtResource("1")
-```
-
-### 其他修复
-1. 删除商店.svg（消除 UID 警告）
-2. 重写 town_map.tscn（建筑改用 ColorRect）
-3. 清理 .godot 缓存
+### 6. 脚本修复
+- 删除 broken 脚本：create_tileset.gd, tileset_setup.gd, scene_textures.gd
+- 为 tileset_generator.gd 添加 class_name TilesetGenerator
+- generate_tiles.gd 添加文件存在检查避免重复生成
 
 ---
 
 ## 遗留问题
 
 ### 高优先级
-1. **玩家占位符精灵**
-   - 文件：`player_sprite.gd`
-   - 当前：动态生成简单方块
-   - 需要：替换为真正的像素精灵图
+1. **瓦片图片未实际应用到场景**
+   - generate_tiles.gd 会生成图片到 assets/tilesets/
+   - improve_visuals.gd 会尝试为 ColorRect 应用纹理
+   - 但当前场景仍使用纯色 ColorRect，需要手动替换为 Sprite2D + 生成的纹理
 
-2. **NPC 外观**
-   - 文件：`town_map.tscn`
-   - 当前：ColorRect 方块
-   - 需要：像素精灵
+2. **TileMapLayer 地图编辑未实现**
+   - demo_tilemap.tscn 只是空壳
+   - 需要在 Godot 编辑器中配置 TileSet 并绘制地图
+
+3. **NPC 精灵动画未实现**
+   - 当前 NPC 使用静态 ColorRect
+   - 需要用 AnimatedSprite2D + 生成的精灵图片
 
 ### 中优先级
-3. **音频资源缺失**
-   - 目录：`assets/audio/`
-   - 需要：添加背景音乐和音效
-
-4. **制作界面缺失**
-   - 系统已实现，但无 UI
+4. **音频资源缺失**
+5. **制作界面缺失**
+6. **UI 布局优化**
 
 ### 低优先级
-5. **UI 布局优化**
-   - 当前 UI 较为简单
+7. **存档系统测试**
+8. **多季节作物系统**
 
 ---
 
@@ -88,33 +77,38 @@ script = ExtResource("1")
 语言：GDScript
 
 当前状态：
-- v0.6 修复完成
-- 主菜单脚本已正确附加
-- 农场 Player 脚本已修复
-- 场景切换功能正常
-- Player 节点已添加到 player 组
+- v0.7 完成
+- 全屏模式已启用
+- 摄像机跟随已实现
+- ESC 暂停菜单已添加
+- 出口区域提示已实现
+- 像素艺术系统已添加（自动生成瓦片图片）
+- 脚本解析错误已修复
 
 优先任务：
-1. 运行游戏，验证所有修复是否生效
-2. 添加玩家像素精灵图（替换占位符）
-3. 添加 NPC 精灵
-4. 添加音频资源
+1. 运行游戏，验证所有功能正常
+2. 检查 assets/tilesets/ 目录是否生成了瓦片图片
+3. 将生成的瓦片图片应用到场景（替换 ColorRect 为 Sprite2D）
+4. 在 Godot 编辑器中配置 TileSet 并使用 TileMapLayer 绘制地图
+5. 用 Piskel 创建自定义像素精灵
 
 关键文件：
-- scenes/main_menu.tscn - 主菜单（已修复）
-- scenes/town_map.tscn - 城镇地图（已修复）
-- scenes/farm.tscn - 农场（已修复）
-- scripts/player_sprite.gd - 玩家精灵（待替换）
-- scripts/exit_zone.gd - 出口区域（已修复）
+- scripts/tileset_generator.gd - 瓦片生成核心算法
+- scripts/generate_tiles.gd - 自动瓦片生成（autoload）
+- scripts/improve_visuals.gd - 视觉改进器（autoload）
+- scripts/camera_follow.gd - 摄像机跟随
+- scripts/pause_menu.gd - 暂停菜单
+- scripts/exit_zone.gd - 出口区域（含提示）
+- PISEL_GUIDE.md - Piskel 使用指南
 
 验收标准：
-1. 点击"新游戏"能进入游戏
-2. 玩家可以移动
-3. 可以进入农场
-4. 可以从农场返回城镇
-5. UI 正常显示
+1. 游戏全屏运行
+2. 摄像机跟随玩家移动
+3. 按 ESC 弹出暂停菜单
+4. 农场出口显示提示文字
+5. 无脚本解析错误
 
-请先运行游戏测试，确认所有功能正常后再继续。
+请先运行游戏测试，确认基础功能正常后再继续开发。
 ```
 
 ---
@@ -128,17 +122,26 @@ new project/
 │   ├── main.tscn
 │   ├── town_map.tscn
 │   ├── farm.tscn
-│   └── ui.tscn
+│   ├── ui.tscn
+│   ├── pause_menu.tscn
+│   └── demo_tilemap.tscn
 ├── scripts/
 │   ├── autoload/game_data.gd
 │   ├── main_menu.gd
 │   ├── player.gd
 │   ├── player_sprite.gd
+│   ├── camera_follow.gd
+│   ├── pause_menu.gd
 │   ├── exit_zone.gd
+│   ├── tileset_generator.gd
+│   ├── generate_tiles.gd
+│   ├── improve_visuals.gd
 │   └── ... (其他脚本)
 ├── assets/
-│   ├── audio/
-│   └── sprites/
+│   ├── tilesets/          # 游戏启动时自动生成
+│   ├── sprites/
+│   └── audio/
+├── PISEL_GUIDE.md
 └── project.godot
 ```
 
@@ -148,10 +151,10 @@ new project/
 
 - **移动**: 方向键/WASD
 - **交互**: E键
+- **暂停菜单**: ESC键
 - **背包**: I键
 - **保存**: F键
 - **加载**: L键
-- **取消**: ESC键
 
 ---
 
