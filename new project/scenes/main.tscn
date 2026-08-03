@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/town_map.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="2"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/save_system.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/crafting_system.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="11"]
 
 [node name="Main" type="Node"]
 
@@ -32,3 +33,5 @@
 [node name="TownMap" parent="." instance=ExtResource("1")]
 
 [node name="UI" parent="." instance=ExtResource("6")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("11")]

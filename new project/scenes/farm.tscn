@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/farm_plot.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/exit_zone.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/player_sprite.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/camera_follow.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(32, 32)
@@ -355,3 +356,5 @@ offset_top = 250.0
 offset_right = 188.0
 offset_bottom = 258.0
 color = Color(0.8, 0.4, 0.8, 1)
+
+[node name="PauseMenu" parent="." instance=ExtResource("7")]
