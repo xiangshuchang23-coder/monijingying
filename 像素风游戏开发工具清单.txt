@@ -1,0 +1,113 @@
+========================================
+  像素风农场模拟游戏 — 开发工具清单
+  （类星露谷物语风格）
+========================================
+
+一、游戏引擎（选一个）
+--------------------------------------
+
+1. Godot（推荐新手）
+   - 语言：GDScript / C#
+   - 特点：免费开源，2D支持优秀，轻量
+   - 下载：https://godotengine.org/download
+
+2. Unity
+   - 语言：C#
+   - 特点：生态成熟，教程多，2D/3D都能做
+   - 下载：https://unity.com/download
+
+3. GameMaker
+   - 语言：GML
+   - 特点：专为2D设计，像素游戏上手快
+   - 下载：https://gamemaker.io/download
+
+备注：星露谷物语本身使用 MonoGame (C#) 开发，
+      属于框架级，自由度高但门槛较高。
+
+
+二、像素美术
+--------------------------------------
+
+1. Aseprite（付费，约¥70，行业标准）
+   - 特点：支持动画帧、调色板管理
+   - 下载：https://www.aseprite.org/download （Steam 也有）
+   - 免费方案：源码自行编译 https://github.com/aseprite/aseprite
+
+2. Piskel（免费，在线使用）
+   - 特点：轻量，适合入门
+   - 地址：https://www.piskelapp.com
+
+3. Krita（免费）
+   - 特点：通用绘图软件，也能画像素
+   - 下载：https://krita.org/zh-cn/download/
+
+4. GIMP（免费）
+   - 特点：通用图像编辑
+   - 下载：https://www.gimp.org/downloads/
+
+
+三、音效 & 音乐
+--------------------------------------
+
+1. BFXR（免费）
+   - 特点：8-bit风格音效生成器
+   - 地址：https://www.bfxr.net
+
+2. Audacity（免费）
+   - 特点：音频录制与编辑
+   - 下载：https://www.audacityteam.org/download/
+
+3. LMMS（免费）
+   - 特点：背景音乐制作
+   - 下载：https://lmms.io/download
+
+4. FL Studio（付费）
+   - 特点：专业音乐制作，功能强大
+
+
+四、地图 & 关卡编辑
+--------------------------------------
+
+1. Tiled（免费）
+   - 特点：2D瓦片地图编辑器，可直接导出到主流引擎
+   - 下载：https://www.mapeditor.org
+   - 也可在 itch.io 下载：https://thorbjorn.itch.io/tiled
+
+
+五、代码编辑器 & 版本管理
+--------------------------------------
+
+1. VS Code（免费）
+   - 下载：https://code.visualstudio.com/download
+
+2. Git（免费）
+   - 下载：https://git-scm.com/downloads
+   - 配合 GitHub 或 Gitee 使用
+
+
+六、其他辅助工具
+--------------------------------------
+
+1. TexturePacker
+   - 用途：精灵图集打包，优化渲染性能
+
+2. Notion / 飞书文档
+   - 用途：游戏设定文档、任务管理
+
+
+========================================
+  推荐起步组合（先装这些就能开工）
+========================================
+
+  引擎：  Godot（免费）
+  美术：  Aseprite（或免费的 Piskel）
+  地图：  Tiled（免费）
+  音效：  BFXR（免费）
+  编辑器：VS Code（免费）
+  版本：  Git + GitHub（免费）
+
+  总计费用：¥0（Aseprite 自行编译）或约 ¥70（购买 Aseprite）
+
+========================================
+  整理日期：2026-08-02
+========================================

@@ -1,0 +1,321 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction_zone.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player_sprite.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(16, 16)
+
+[node name="TownMap" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(400, 300)
+zoom = Vector2(1.5, 1.5)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Grass" type="ColorRect" parent="Ground"]
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 1000.0
+offset_bottom = 750.0
+color = Color(0.298, 0.686, 0.314, 1)
+
+[node name="Path_Horizontal" type="ColorRect" parent="Ground"]
+offset_left = -200.0
+offset_top = 250.0
+offset_right = 1000.0
+offset_bottom = 310.0
+color = Color(0.722, 0.627, 0.478, 1)
+
+[node name="Path_Vertical" type="ColorRect" parent="Ground"]
+offset_left = 370.0
+offset_top = -150.0
+offset_right = 430.0
+offset_bottom = 750.0
+color = Color(0.722, 0.627, 0.478, 1)
+
+[node name="Plaza" type="ColorRect" parent="Ground"]
+offset_left = 300.0
+offset_top = 200.0
+offset_right = 500.0
+offset_bottom = 360.0
+color = Color(0.627, 0.533, 0.392, 1)
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="Shop" type="ColorRect" parent="Buildings"]
+offset_left = 220.0
+offset_top = 120.0
+offset_right = 280.0
+offset_bottom = 180.0
+color = Color(0.8, 0.4, 0.3, 1)
+
+[node name="ShopLabel" type="Label" parent="Buildings/Shop"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 0.0
+text = "商店"
+horizontal_alignment = 1
+
+[node name="House1" type="ColorRect" parent="Buildings"]
+offset_left = 520.0
+offset_top = 120.0
+offset_right = 580.0
+offset_bottom = 180.0
+color = Color(0.8, 0.6, 0.6, 1)
+
+[node name="House1Label" type="Label" parent="Buildings/House1"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 0.0
+text = "民居"
+horizontal_alignment = 1
+
+[node name="House2" type="ColorRect" parent="Buildings"]
+offset_left = 220.0
+offset_top = 420.0
+offset_right = 280.0
+offset_bottom = 480.0
+color = Color(0.6, 0.8, 0.6, 1)
+
+[node name="House2Label" type="Label" parent="Buildings/House2"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 0.0
+text = "农场"
+horizontal_alignment = 1
+
+[node name="Tavern" type="ColorRect" parent="Buildings"]
+offset_left = 520.0
+offset_top = 420.0
+offset_right = 580.0
+offset_bottom = 480.0
+color = Color(0.6, 0.6, 0.8, 1)
+
+[node name="TavernLabel" type="Label" parent="Buildings/Tavern"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 0.0
+text = "酒馆"
+horizontal_alignment = 1
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="Tree1" type="ColorRect" parent="Decorations"]
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 120.0
+offset_bottom = 120.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree2" type="ColorRect" parent="Decorations"]
+offset_left = 680.0
+offset_top = 80.0
+offset_right = 720.0
+offset_bottom = 120.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree3" type="ColorRect" parent="Decorations"]
+offset_left = 80.0
+offset_top = 580.0
+offset_right = 120.0
+offset_bottom = 620.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="Tree4" type="ColorRect" parent="Decorations"]
+offset_left = 680.0
+offset_top = 580.0
+offset_right = 720.0
+offset_bottom = 620.0
+color = Color(0.18, 0.49, 0.2, 1)
+
+[node name="FountainBorder" type="ColorRect" parent="Decorations"]
+offset_left = 370.0
+offset_top = 250.0
+offset_right = 430.0
+offset_bottom = 310.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="FountainCenter" type="ColorRect" parent="Decorations"]
+offset_left = 380.0
+offset_top = 260.0
+offset_right = 420.0
+offset_bottom = 300.0
+color = Color(0.529, 0.808, 0.922, 1)
+
+[node name="NPC" type="Node2D" parent="."]
+
+[node name="Villager1" type="Area2D" parent="NPC"]
+position = Vector2(330, 330)
+script = ExtResource("3")
+npc_name = "村长"
+npc_role = "村长"
+dialogue_type = "greeting"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="NPC/Villager1"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Sprite" type="ColorRect" parent="NPC/Villager1"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.9, 0.7, 0.5, 1)
+
+[node name="Label" type="Label" parent="NPC/Villager1"]
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = -10.0
+text = "村长"
+horizontal_alignment = 1
+
+[node name="Villager2" type="Area2D" parent="NPC"]
+position = Vector2(470, 330)
+script = ExtResource("3")
+npc_name = "农夫"
+npc_role = "农夫"
+dialogue_type = "greeting"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="NPC/Villager2"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Sprite" type="ColorRect" parent="NPC/Villager2"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.7, 0.9, 0.5, 1)
+
+[node name="Label" type="Label" parent="NPC/Villager2"]
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = -10.0
+text = "农夫"
+horizontal_alignment = 1
+
+[node name="InteractionZones" type="Node2D" parent="."]
+
+[node name="ShopZone" type="Area2D" parent="InteractionZones"]
+position = Vector2(250, 200)
+script = ExtResource("2")
+building_name = "商店"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="InteractionZones/ShopZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="House1Zone" type="Area2D" parent="InteractionZones"]
+position = Vector2(550, 200)
+script = ExtResource("2")
+building_name = "民居"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="InteractionZones/House1Zone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="FarmZone" type="Area2D" parent="InteractionZones"]
+position = Vector2(250, 500)
+script = ExtResource("2")
+building_name = "农场"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="InteractionZones/FarmZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="TavernZone" type="Area2D" parent="InteractionZones"]
+position = Vector2(550, 500)
+script = ExtResource("2")
+building_name = "酒馆"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="InteractionZones/TavernZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="ShopCollision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(250, 150)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/ShopCollision"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="House1Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(550, 150)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/House1Collision"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="House2Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(250, 450)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/House2Collision"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="TavernCollision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(550, 450)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/TavernCollision"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Tree1Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(100, 100)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/Tree1Collision"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Tree2Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(700, 100)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/Tree2Collision"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Tree3Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(100, 600)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/Tree3Collision"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Tree4Collision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(700, 600)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/Tree4Collision"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="FountainCollision" type="StaticBody2D" parent="Collisions"]
+position = Vector2(400, 280)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collisions/FountainCollision"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(400, 380)
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+script = ExtResource("4")
+
+[connection signal="body_entered" from="InteractionZones/ShopZone" to="Player" method="_on_interaction_zone_body_entered" binds=Array[String](["商店"])]
+[connection signal="body_exited" from="InteractionZones/ShopZone" to="Player" method="_on_interaction_zone_body_exited" binds=Array[String](["商店"])]
+[connection signal="body_entered" from="InteractionZones/House1Zone" to="Player" method="_on_interaction_zone_body_entered" binds=Array[String](["民居"])]
+[connection signal="body_exited" from="InteractionZones/House1Zone" to="Player" method="_on_interaction_zone_body_exited" binds=Array[String](["民居"])]
+[connection signal="body_entered" from="InteractionZones/FarmZone" to="Player" method="_on_interaction_zone_body_entered" binds=Array[String](["农场"])]
+[connection signal="body_exited" from="InteractionZones/FarmZone" to="Player" method="_on_interaction_zone_body_exited" binds=Array[String](["农场"])]
+[connection signal="body_entered" from="InteractionZones/TavernZone" to="Player" method="_on_interaction_zone_body_entered" binds=Array[String](["酒馆"])]
+[connection signal="body_exited" from="InteractionZones/TavernZone" to="Player" method="_on_interaction_zone_body_exited" binds=Array[String](["酒馆"])]
